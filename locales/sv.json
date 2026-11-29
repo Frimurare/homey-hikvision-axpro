@@ -18,11 +18,29 @@
   },
   "errors": {
     "siren_not_supported": "Sirenstyrning stöds inte av panelens firmware (panelen svarade 404 notSupport). Till-/frånkoppling och sensorer påverkas inte.",
-    "area_state": "{{area}} är {{current}}, därför godtog panelen inte \"{{want}}\". Ändra från panelen eller frånkoppla först och försök igen.",
+    "area_state": "__area__ är __current__, därför godtog panelen inte \"__want__\". Ändra från panelen eller frånkoppla först och försök igen.",
     "system": "systemet",
     "mode_disarm": "frånkopplat",
     "mode_away": "tillkopplat (borta)",
     "mode_stay": "tillkopplat (hemma)",
-    "mode_unknown": "okänt"
+    "mode_unknown": "okänt",
+    "arm_blocked": "__area__ kunde inte sättas till __want__. Hindras av: __zones__. Stäng eller lugna zonen, eller förbikoppla den, och försök igen.",
+    "arm_blocked_short": "Hindras av: __zones__.",
+    "arm_refused": "Panelen nekade att sätta __area__ till __want__ (armingFailed) utan att ange någon öppen zon. Kontrollera fellistan i panelen eller i Hik-Connect.",
+    "arm_refused_switch": "Panelen nekade att byta __area__ från __current__ till __want__ (armingFailed), och ingen zon rapporterades öppen eller aktiv. Panelen tillåter kanske inte direktbyte: frånkoppla först, eller slå på \"Tillåt byte av tillkopplat läge via frånkoppling\" i appens inställningar.",
+    "switch_failed_restored": "__area__ kunde inte bytas till __want__ och sattes därför tillbaka till __current__.",
+    "switch_failed_disarmed": "__area__ kunde inte bytas till __want__, och återställningen misslyckades också. __area__ är nu FRÅNKOPPLAT.",
+    "zone_open": "öppen",
+    "zone_active": "aktiv",
+    "zone_alarm": "larmar",
+    "zone_tamper": "sabotage",
+    "zone_offline": "offline",
+    "zone_fault": "fel"
+  },
+  "settings": {
+    "legend": "Tillkoppling",
+    "switch_label": "Tillåt byte av tillkopplat läge via frånkoppling",
+    "switch_hint": "Av som standard. Vissa paneler vägrar gå direkt från Hemma till Borta (eller tillbaka). När detta är på och panelen nekar, frånkopplar appen området en kort stund och tillkopplar sedan det nya läget. Misslyckas det nya läget tillkopplas det tidigare läget igen. Det görs aldrig när en zon är öppen eller aktiv. Varje steg skrivs i appens logg.",
+    "saved": "Sparat"
   }
 }

@@ -1,6 +1,11 @@
 'use strict';
 const Homey = require('homey');
 const ApiPoller = require('./lib/ApiPoller');
+const { userError } = require('./lib/userError');
+
+// App setting (settings/index.html), OFF by default: switch an armed area to
+// another armed mode via disarm when the panel refuses the direct switch.
+const SWITCH_VIA_DISARM = 'switch_via_disarm';
 
 // Single interpretation of the panel's "arming" value, shared by every flow
 // card and status edge. Anything that isn't explicitly away/stay counts as
@@ -27,7 +32,17 @@ class HikAxProApp extends Homey.App {
     this._prev = new Map();      // host -> { firstPoll, armed, zoneAlarms:Set }
     this._snaps = new Map();     // `${host}:${zoneId}` / `${host}:last` -> Buffer
     await this._registerFlow();
+    this.homey.settings.on('set', (key) => { if (key === SWITCH_VIA_DISARM) this._applySettings(); });
+    this._applySettings(); // logs the current value once at start
     this.log('Hikvision AX PRO app started');
+  }
+
+  _switchViaDisarm() { return this.homey.settings.get(SWITCH_VIA_DISARM) === true; }
+
+  _applySettings() {
+    const on = this._switchViaDisarm();
+    for (const p of this._pollers.values()) p.switchViaDisarm = on;
+    this.log(`[settings] switch armed mode via disarm: ${on ? 'ON' : 'off'}`);
   }
 
   // ---- pollers ---------------------------------------------------------------
@@ -36,6 +51,7 @@ class HikAxProApp extends Homey.App {
     this._refs.set(host, (this._refs.get(host) || 0) + 1);
     if (!this._pollers.has(host)) {
       const p = new ApiPoller({ host, username, password, log: (...a) => this.log(...a), appVersion: this.homey.manifest.version });
+      p.switchViaDisarm = this._switchViaDisarm();
       this._pollers.set(host, p);
       this._prev.set(host, { firstPoll: true, armed: false, zoneAlarms: new Set() });
       // keep the unsubscribe fns so releasePoller() can actually release
@@ -225,24 +241,10 @@ class HikAxProApp extends Homey.App {
 
   /**
    * Turn a control error into a message the user can act on, in the user's
-   * language. Panel details stay in the app log ([cmd] lines), not the popup.
+   * language (lib/userError.js). Panel details stay in the app log.
    */
   userError(e) {
-    const t = (key, tokens) => {
-      const s = this.homey.__(key, tokens);
-      return (s && s !== key) ? s : null;
-    };
-    const modeName = (m) => t(`errors.mode_${m}`) || m;
-    let msg = null;
-    if (e && e.code === 'SIREN_NOT_SUPPORTED') msg = t('errors.siren_not_supported');
-    else if (e && e.code === 'AREA_STATE') {
-      msg = t('errors.area_state', { area: e.area === '*' ? (t('errors.system') || 'system') : e.area,
-        current: modeName(e.current), want: modeName(e.want) });
-    }
-    if (!msg) return e;
-    const out = new Error(msg);
-    out.code = e.code; out.cause = e;
-    return out;
+    return userError(e, (key, tokens) => this.homey.__(key, tokens));
   }
 
   _areaAutocomplete(query) {

@@ -18,11 +18,29 @@
   },
   "errors": {
     "siren_not_supported": "La commande de la sirène n'est pas prise en charge par le firmware de cette centrale (réponse 404 notSupport). L'armement, le désarmement et les capteurs ne sont pas concernés.",
-    "area_state": "{{area}} est {{current}}, la centrale n'a donc pas accepté « {{want}} ». Modifiez-le depuis la centrale ou désarmez d'abord, puis réessayez.",
+    "area_state": "__area__ est __current__, la centrale n'a donc pas accepté « __want__ ». Modifiez-le depuis la centrale ou désarmez d'abord, puis réessayez.",
     "system": "le système",
     "mode_disarm": "désarmé",
     "mode_away": "armé (absent)",
     "mode_stay": "armé (présent)",
-    "mode_unknown": "inconnu"
+    "mode_unknown": "inconnu",
+    "arm_blocked": "__area__ n'a pas pu passer en __want__. Bloqué par : __zones__. Fermez la zone ou attendez qu'elle soit au repos, ou excluez-la, puis réessayez.",
+    "arm_blocked_short": "Bloqué par : __zones__.",
+    "arm_refused": "La centrale a refusé de passer __area__ en __want__ (armingFailed) sans indiquer de zone ouverte. Consultez la liste des défauts sur la centrale ou dans Hik-Connect.",
+    "arm_refused_switch": "La centrale a refusé de faire passer __area__ de __current__ à __want__ (armingFailed), et aucune zone n'a été signalée ouverte ou active. La centrale n'autorise peut-être pas le passage direct : désarmez d'abord, ou activez « Autoriser le changement de mode armé via désarmement » dans les réglages de l'app.",
+    "switch_failed_restored": "__area__ n'a pas pu passer en __want__ et a donc été remis en __current__.",
+    "switch_failed_disarmed": "__area__ n'a pas pu passer en __want__, et le retour à l'état précédent a aussi échoué. __area__ est maintenant DÉSARMÉ.",
+    "zone_open": "ouverte",
+    "zone_active": "active",
+    "zone_alarm": "en alarme",
+    "zone_tamper": "autoprotection",
+    "zone_offline": "hors ligne",
+    "zone_fault": "défaut"
+  },
+  "settings": {
+    "legend": "Armement",
+    "switch_label": "Autoriser le changement de mode armé via désarmement",
+    "switch_hint": "Désactivé par défaut. Certaines centrales refusent de passer directement de Présent à Absent (ou l'inverse). Si cette option est activée et que la centrale refuse, l'app désarme brièvement la zone puis arme le nouveau mode. Si le nouveau mode échoue, le mode précédent est réarmé. Cela n'est jamais fait lorsqu'une zone est ouverte ou active. Chaque étape est inscrite dans le journal de l'app.",
+    "saved": "Enregistré"
   }
 }

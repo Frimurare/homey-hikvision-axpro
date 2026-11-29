@@ -18,11 +18,29 @@
   },
   "errors": {
     "siren_not_supported": "Sterowanie syreną nie jest obsługiwane przez firmware tej centrali (odpowiedź 404 notSupport). Uzbrajanie, rozbrajanie i czujniki działają normalnie.",
-    "area_state": "{{area}}: stan „{{current}}”, dlatego centrala nie przyjęła „{{want}}”. Zmień stan na centrali lub najpierw rozbrój i spróbuj ponownie.",
+    "area_state": "__area__: stan „__current__”, dlatego centrala nie przyjęła „__want__”. Zmień stan na centrali lub najpierw rozbrój i spróbuj ponownie.",
     "system": "system",
     "mode_disarm": "rozbrojony",
     "mode_away": "uzbrojony (poza domem)",
     "mode_stay": "uzbrojony (w domu)",
-    "mode_unknown": "nieznany"
+    "mode_unknown": "nieznany",
+    "arm_blocked": "Nie udało się ustawić __area__ na „__want__”. Blokuje: __zones__. Zamknij lub uspokój strefę albo ją zablokuj (bypass) i spróbuj ponownie.",
+    "arm_blocked_short": "Blokuje: __zones__.",
+    "arm_refused": "Centrala odmówiła ustawienia __area__ na „__want__” (armingFailed), nie wskazując otwartej strefy. Sprawdź listę usterek na centrali lub w Hik-Connect.",
+    "arm_refused_switch": "Centrala odmówiła przełączenia __area__ ze stanu „__current__” na „__want__” (armingFailed), a żadna strefa nie została zgłoszona jako otwarta lub aktywna. Centrala może nie pozwalać na bezpośrednie przełączenie: najpierw rozbrój albo włącz „Zezwalaj na zmianę trybu uzbrojenia przez rozbrojenie” w ustawieniach aplikacji.",
+    "switch_failed_restored": "Nie udało się przełączyć __area__ na „__want__”, więc przywrócono stan „__current__”.",
+    "switch_failed_disarmed": "Nie udało się przełączyć __area__ na „__want__”, a przywrócenie również się nie powiodło. __area__ jest teraz ROZBROJONY.",
+    "zone_open": "otwarta",
+    "zone_active": "aktywna",
+    "zone_alarm": "w alarmie",
+    "zone_tamper": "sabotaż",
+    "zone_offline": "offline",
+    "zone_fault": "usterka"
+  },
+  "settings": {
+    "legend": "Uzbrajanie",
+    "switch_label": "Zezwalaj na zmianę trybu uzbrojenia przez rozbrojenie",
+    "switch_hint": "Domyślnie wyłączone. Niektóre centrale nie przechodzą bezpośrednio z trybu W domu do Poza domem (ani odwrotnie). Gdy ta opcja jest włączona, a centrala odmówi, aplikacja na chwilę rozbraja obszar, a potem uzbraja go w nowym trybie. Jeśli nowy tryb się nie powiedzie, poprzedni tryb zostanie uzbrojony ponownie. Nigdy nie dzieje się to, gdy strefa jest otwarta lub aktywna. Każdy krok jest zapisywany w dzienniku aplikacji.",
+    "saved": "Zapisano"
   }
 }

@@ -18,11 +18,29 @@
   },
   "errors": {
     "siren_not_supported": "Sirenestyring understøttes ikke af panelets firmware (panelet svarede 404 notSupport). Til-/frakobling og sensorerne påvirkes ikke.",
-    "area_state": "{{area}} er {{current}}, derfor accepterede panelet ikke \"{{want}}\". Skift fra panelet eller frakobl først, og prøv igen.",
+    "area_state": "__area__ er __current__, derfor accepterede panelet ikke \"__want__\". Skift fra panelet eller frakobl først, og prøv igen.",
     "system": "systemet",
     "mode_disarm": "frakoblet",
     "mode_away": "tilkoblet (ude)",
     "mode_stay": "tilkoblet (hjemme)",
-    "mode_unknown": "ukendt"
+    "mode_unknown": "ukendt",
+    "arm_blocked": "__area__ kunne ikke sættes til __want__. Blokeret af: __zones__. Luk eller berolig zonen, eller udkobl den, og prøv igen.",
+    "arm_blocked_short": "Blokeret af: __zones__.",
+    "arm_refused": "Panelet afviste at sætte __area__ til __want__ (armingFailed) uden at angive en åben zone. Tjek fejllisten på panelet eller i Hik-Connect.",
+    "arm_refused_switch": "Panelet afviste at skifte __area__ fra __current__ til __want__ (armingFailed), og ingen zone blev meldt åben eller aktiv. Panelet tillader måske ikke direkte skift: frakobl først, eller slå \"Tillad skift af tilkoblet tilstand via frakobling\" til i appens indstillinger.",
+    "switch_failed_restored": "__area__ kunne ikke skiftes til __want__ og blev derfor sat tilbage til __current__.",
+    "switch_failed_disarmed": "__area__ kunne ikke skiftes til __want__, og tilbagestillingen mislykkedes også. __area__ er nu FRAKOBLET.",
+    "zone_open": "åben",
+    "zone_active": "aktiv",
+    "zone_alarm": "i alarm",
+    "zone_tamper": "sabotage",
+    "zone_offline": "offline",
+    "zone_fault": "fejl"
+  },
+  "settings": {
+    "legend": "Tilkobling",
+    "switch_label": "Tillad skift af tilkoblet tilstand via frakobling",
+    "switch_hint": "Slået fra som standard. Nogle paneler nægter at gå direkte fra Hjemme til Ude (eller tilbage). Når dette er slået til, og panelet afviser, frakobler appen området et øjeblik og tilkobler derefter den nye tilstand. Mislykkes den nye tilstand, tilkobles den tidligere tilstand igen. Det sker aldrig, når en zone er åben eller aktiv. Hvert trin skrives i appens log.",
+    "saved": "Gemt"
   }
 }

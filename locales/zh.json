@@ -18,11 +18,29 @@
   },
   "errors": {
     "siren_not_supported": "此面板固件不支持警号开/关（面板返回 404 notSupport）。布防、撤防和传感器不受影响。",
-    "area_state": "{{area}} 当前为{{current}}，因此面板未接受“{{want}}”。请在面板上更改，或先撤防后重试。",
+    "area_state": "__area__ 当前为__current__，因此面板未接受“__want__”。请在面板上更改，或先撤防后重试。",
     "system": "系统",
     "mode_disarm": "已撤防",
     "mode_away": "已布防（外出）",
     "mode_stay": "已布防（在家）",
-    "mode_unknown": "未知"
+    "mode_unknown": "未知",
+    "arm_blocked": "无法将 __area__ 设为__want__。阻止原因：__zones__。请关闭该防区或等待其恢复正常，或将其旁路，然后重试。",
+    "arm_blocked_short": "阻止原因：__zones__。",
+    "arm_refused": "面板拒绝将 __area__ 设为__want__（armingFailed），且未指出任何打开的防区。请在面板或 Hik-Connect 中查看故障列表。",
+    "arm_refused_switch": "面板拒绝将 __area__ 从__current__切换为__want__（armingFailed），且没有防区报告为打开或触发。面板可能不允许直接切换：请先撤防，或在应用设置中开启“允许通过撤防切换布防模式”。",
+    "switch_failed_restored": "无法将 __area__ 切换为__want__，已恢复为__current__。",
+    "switch_failed_disarmed": "无法将 __area__ 切换为__want__，恢复也失败了。__area__ 现在处于撤防状态。",
+    "zone_open": "打开",
+    "zone_active": "触发",
+    "zone_alarm": "报警中",
+    "zone_tamper": "防拆",
+    "zone_offline": "离线",
+    "zone_fault": "故障"
+  },
+  "settings": {
+    "legend": "布防",
+    "switch_label": "允许通过撤防切换布防模式",
+    "switch_hint": "默认关闭。有些面板不允许从在家布防直接切换到外出布防（或反之）。开启后，如果面板拒绝，应用会先短暂撤防该区域，再布防为新模式。如果新模式失败，会重新布防为之前的模式。当有防区打开或触发时绝不会执行。每一步都会写入应用日志。",
+    "saved": "已保存"
   }
 }

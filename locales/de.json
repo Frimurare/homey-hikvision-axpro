@@ -18,11 +18,29 @@
   },
   "errors": {
     "siren_not_supported": "Sirene ein/aus wird von der Firmware dieser Zentrale nicht unterstützt (Antwort 404 notSupport). Scharf-/Unscharfschalten und die Sensoren sind nicht betroffen.",
-    "area_state": "{{area}} ist {{current}}, daher hat die Zentrale \"{{want}}\" nicht angenommen. Ändern Sie es an der Zentrale oder schalten Sie zuerst unscharf und versuchen Sie es erneut.",
+    "area_state": "__area__ ist __current__, daher hat die Zentrale \"__want__\" nicht angenommen. Ändern Sie es an der Zentrale oder schalten Sie zuerst unscharf und versuchen Sie es erneut.",
     "system": "das System",
     "mode_disarm": "unscharf",
     "mode_away": "scharf (abwesend)",
     "mode_stay": "scharf (zu Hause)",
-    "mode_unknown": "unbekannt"
+    "mode_unknown": "unbekannt",
+    "arm_blocked": "__area__ konnte nicht auf __want__ gesetzt werden. Blockiert durch: __zones__. Schließen oder beruhigen Sie die Zone oder überbrücken Sie sie und versuchen Sie es erneut.",
+    "arm_blocked_short": "Blockiert durch: __zones__.",
+    "arm_refused": "Die Zentrale hat abgelehnt, __area__ auf __want__ zu setzen (armingFailed), ohne eine offene Zone zu nennen. Prüfen Sie die Störungsliste an der Zentrale oder in Hik-Connect.",
+    "arm_refused_switch": "Die Zentrale hat abgelehnt, __area__ von __current__ auf __want__ umzuschalten (armingFailed), und keine Zone wurde als offen oder aktiv gemeldet. Die Zentrale erlaubt möglicherweise keinen direkten Wechsel: schalten Sie zuerst unscharf oder aktivieren Sie in den App-Einstellungen \"Wechsel des Scharfmodus über Unscharf erlauben\".",
+    "switch_failed_restored": "__area__ konnte nicht auf __want__ umgeschaltet werden und wurde daher auf __current__ zurückgesetzt.",
+    "switch_failed_disarmed": "__area__ konnte nicht auf __want__ umgeschaltet werden, und das Zurücksetzen ist ebenfalls fehlgeschlagen. __area__ ist jetzt UNSCHARF.",
+    "zone_open": "offen",
+    "zone_active": "aktiv",
+    "zone_alarm": "im Alarm",
+    "zone_tamper": "Sabotage",
+    "zone_offline": "offline",
+    "zone_fault": "Störung"
+  },
+  "settings": {
+    "legend": "Scharfschalten",
+    "switch_label": "Wechsel des Scharfmodus über Unscharf erlauben",
+    "switch_hint": "Standardmäßig aus. Manche Zentralen schalten nicht direkt von Zu Hause auf Abwesend (oder zurück). Ist dies aktiviert und lehnt die Zentrale ab, schaltet die App den Bereich kurz unscharf und dann in den neuen Modus scharf. Schlägt der neue Modus fehl, wird der vorherige Modus wieder scharfgeschaltet. Das geschieht nie, wenn eine Zone offen oder aktiv ist. Jeder Schritt wird im App-Protokoll festgehalten.",
+    "saved": "Gespeichert"
   }
 }

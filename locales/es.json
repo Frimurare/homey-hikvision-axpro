@@ -18,11 +18,29 @@
   },
   "errors": {
     "siren_not_supported": "El control de la sirena no es compatible con el firmware de este panel (respuesta 404 notSupport). Armar, desarmar y los sensores no se ven afectados.",
-    "area_state": "{{area}} está {{current}}, por eso el panel no aceptó «{{want}}». Cámbielo desde el panel o desarme primero y vuelva a intentarlo.",
+    "area_state": "__area__ está __current__, por eso el panel no aceptó «__want__». Cámbielo desde el panel o desarme primero y vuelva a intentarlo.",
     "system": "el sistema",
     "mode_disarm": "desarmado",
     "mode_away": "armado (ausente)",
     "mode_stay": "armado (en casa)",
-    "mode_unknown": "desconocido"
+    "mode_unknown": "desconocido",
+    "arm_blocked": "No se pudo poner __area__ en __want__. Bloqueado por: __zones__. Cierre la zona o espere a que esté en reposo, o anúlela, y vuelva a intentarlo.",
+    "arm_blocked_short": "Bloqueado por: __zones__.",
+    "arm_refused": "El panel rechazó poner __area__ en __want__ (armingFailed) sin indicar ninguna zona abierta. Revise la lista de fallos en el panel o en Hik-Connect.",
+    "arm_refused_switch": "El panel rechazó cambiar __area__ de __current__ a __want__ (armingFailed), y no se informó ninguna zona abierta o activa. Puede que el panel no permita el cambio directo: desarme primero o active «Permitir cambiar el modo armado mediante desarmado» en los ajustes de la app.",
+    "switch_failed_restored": "No se pudo cambiar __area__ a __want__, así que se volvió a poner en __current__.",
+    "switch_failed_disarmed": "No se pudo cambiar __area__ a __want__ y tampoco se pudo restaurar. __area__ está ahora DESARMADO.",
+    "zone_open": "abierta",
+    "zone_active": "activa",
+    "zone_alarm": "en alarma",
+    "zone_tamper": "sabotaje",
+    "zone_offline": "sin conexión",
+    "zone_fault": "fallo"
+  },
+  "settings": {
+    "legend": "Armado",
+    "switch_label": "Permitir cambiar el modo armado mediante desarmado",
+    "switch_hint": "Desactivado por defecto. Algunos paneles no pasan directamente de En casa a Ausente (ni al revés). Si esta opción está activada y el panel lo rechaza, la app desarma el área un momento y después arma el nuevo modo. Si el nuevo modo falla, se vuelve a armar el modo anterior. Nunca se hace si hay una zona abierta o activa. Cada paso queda en el registro de la app.",
+    "saved": "Guardado"
   }
 }

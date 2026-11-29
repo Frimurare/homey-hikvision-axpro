@@ -18,11 +18,29 @@
   },
   "errors": {
     "siren_not_supported": "L'accensione/spegnimento della sirena non è supportato dal firmware di questa centrale (risposta 404 notSupport). Inserimento, disinserimento e sensori non sono interessati.",
-    "area_state": "{{area}} è {{current}}, quindi la centrale non ha accettato \"{{want}}\". Modificalo dalla centrale o disinserisci prima, poi riprova.",
+    "area_state": "__area__ è __current__, quindi la centrale non ha accettato \"__want__\". Modificalo dalla centrale o disinserisci prima, poi riprova.",
     "system": "il sistema",
     "mode_disarm": "disinserito",
     "mode_away": "inserito (fuori casa)",
     "mode_stay": "inserito (in casa)",
-    "mode_unknown": "sconosciuto"
+    "mode_unknown": "sconosciuto",
+    "arm_blocked": "Impossibile impostare __area__ su __want__. Bloccato da: __zones__. Chiudi la zona o attendi che sia a riposo, oppure escludila, poi riprova.",
+    "arm_blocked_short": "Bloccato da: __zones__.",
+    "arm_refused": "La centrale ha rifiutato di impostare __area__ su __want__ (armingFailed) senza indicare zone aperte. Controlla l'elenco guasti sulla centrale o in Hik-Connect.",
+    "arm_refused_switch": "La centrale ha rifiutato di passare __area__ da __current__ a __want__ (armingFailed) e nessuna zona risulta aperta o attiva. Forse la centrale non consente il passaggio diretto: disinserisci prima, oppure attiva \"Consenti il cambio di modalità inserita tramite disinserimento\" nelle impostazioni dell'app.",
+    "switch_failed_restored": "Impossibile passare __area__ a __want__, quindi è stata riportata a __current__.",
+    "switch_failed_disarmed": "Impossibile passare __area__ a __want__ e anche il ripristino non è riuscito. __area__ ora è DISINSERITA.",
+    "zone_open": "aperta",
+    "zone_active": "attiva",
+    "zone_alarm": "in allarme",
+    "zone_tamper": "manomissione",
+    "zone_offline": "offline",
+    "zone_fault": "guasto"
+  },
+  "settings": {
+    "legend": "Inserimento",
+    "switch_label": "Consenti il cambio di modalità inserita tramite disinserimento",
+    "switch_hint": "Disattivato per impostazione predefinita. Alcune centrali non passano direttamente da In casa a Fuori casa (o viceversa). Se questa opzione è attiva e la centrale rifiuta, l'app disinserisce brevemente l'area e poi inserisce la nuova modalità. Se la nuova modalità non riesce, viene reinserita quella precedente. Non avviene mai se una zona è aperta o attiva. Ogni passaggio viene scritto nel registro dell'app.",
+    "saved": "Salvato"
   }
 }

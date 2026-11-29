@@ -18,11 +18,29 @@
   },
   "errors": {
     "siren_not_supported": "Sirenestyring støttes ikke av panelets firmware (panelet svarte 404 notSupport). Til-/frakobling og sensorene påvirkes ikke.",
-    "area_state": "{{area}} er {{current}}, derfor godtok ikke panelet \"{{want}}\". Endre fra panelet eller frakoble først og prøv igjen.",
+    "area_state": "__area__ er __current__, derfor godtok ikke panelet \"__want__\". Endre fra panelet eller frakoble først og prøv igjen.",
     "system": "systemet",
     "mode_disarm": "frakoblet",
     "mode_away": "tilkoblet (borte)",
     "mode_stay": "tilkoblet (hjemme)",
-    "mode_unknown": "ukjent"
+    "mode_unknown": "ukjent",
+    "arm_blocked": "__area__ kunne ikke settes til __want__. Blokkert av: __zones__. Lukk eller rolig ned sonen, eller forbikoble den, og prøv igjen.",
+    "arm_blocked_short": "Blokkert av: __zones__.",
+    "arm_refused": "Panelet nektet å sette __area__ til __want__ (armingFailed) uten å oppgi noen åpen sone. Sjekk feillisten på panelet eller i Hik-Connect.",
+    "arm_refused_switch": "Panelet nektet å bytte __area__ fra __current__ til __want__ (armingFailed), og ingen sone ble meldt åpen eller aktiv. Panelet tillater kanskje ikke direkte bytte: frakoble først, eller slå på \"Tillat bytte av tilkoblet modus via frakobling\" i appinnstillingene.",
+    "switch_failed_restored": "__area__ kunne ikke byttes til __want__ og ble derfor satt tilbake til __current__.",
+    "switch_failed_disarmed": "__area__ kunne ikke byttes til __want__, og tilbakestillingen mislyktes også. __area__ er nå FRAKOBLET.",
+    "zone_open": "åpen",
+    "zone_active": "aktiv",
+    "zone_alarm": "i alarm",
+    "zone_tamper": "sabotasje",
+    "zone_offline": "frakoblet",
+    "zone_fault": "feil"
+  },
+  "settings": {
+    "legend": "Tilkobling",
+    "switch_label": "Tillat bytte av tilkoblet modus via frakobling",
+    "switch_hint": "Av som standard. Noen paneler nekter å gå direkte fra Hjemme til Borte (eller tilbake). Når dette er på og panelet nekter, frakobler appen området et øyeblikk og tilkobler deretter den nye modusen. Mislykkes den nye modusen, tilkobles den forrige modusen igjen. Det gjøres aldri når en sone er åpen eller aktiv. Hvert steg skrives i appens logg.",
+    "saved": "Lagret"
   }
 }

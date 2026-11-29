@@ -18,11 +18,29 @@
   },
   "errors": {
     "siren_not_supported": "Siren on/off is not supported by this panel's firmware (the panel answered 404 notSupport). Arming, disarming and the sensors are not affected.",
-    "area_state": "{{area}} is {{current}}, so the panel did not accept \"{{want}}\". Change it from the panel or disarm first, then try again.",
+    "area_state": "__area__ is __current__, so the panel did not accept \"__want__\". Change it from the panel or disarm first, then try again.",
     "system": "the system",
     "mode_disarm": "disarmed",
     "mode_away": "armed (away)",
     "mode_stay": "armed (home)",
-    "mode_unknown": "unknown"
+    "mode_unknown": "unknown",
+    "arm_blocked": "__area__ could not be set to __want__. Blocked by: __zones__. Close or calm the zone, or bypass it, then try again.",
+    "arm_blocked_short": "Blocked by: __zones__.",
+    "arm_refused": "The panel refused to set __area__ to __want__ (armingFailed) without naming an open zone. Check the fault list on the panel or in Hik-Connect.",
+    "arm_refused_switch": "The panel refused to switch __area__ from __current__ to __want__ (armingFailed), and no zone was reported open or active. The panel may not allow a direct switch: disarm first, or turn on \"Allow switching armed mode via disarm\" in the app settings.",
+    "switch_failed_restored": "__area__ could not be switched to __want__, so it was set back to __current__.",
+    "switch_failed_disarmed": "__area__ could not be switched to __want__, and setting it back failed too. __area__ is now DISARMED.",
+    "zone_open": "open",
+    "zone_active": "active",
+    "zone_alarm": "in alarm",
+    "zone_tamper": "tamper",
+    "zone_offline": "offline",
+    "zone_fault": "fault"
+  },
+  "settings": {
+    "legend": "Arming",
+    "switch_label": "Allow switching armed mode via disarm",
+    "switch_hint": "Off by default. Some panels refuse to go straight from Home to Away (or back). When this is on and the panel refuses, the app disarms the area for a moment and then arms the new mode. If the new mode fails, the previous mode is armed again. It is never done when a zone is open or active. Every step is written to the app log.",
+    "saved": "Saved"
   }
 }

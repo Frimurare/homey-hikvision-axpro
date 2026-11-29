@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+  <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+</head>
+<body>
+  <h1 class="homey-title" id="title">Hikvision AX PRO Alarm</h1>
+  <fieldset class="homey-form-fieldset">
+    <legend class="homey-form-legend" id="legend">Arming</legend>
+    <label class="homey-form-checkbox">
+      <input class="homey-form-checkbox-input" id="switch_via_disarm" type="checkbox" />
+      <span class="homey-form-checkbox-checkmark"></span>
+      <span class="homey-form-checkbox-text" id="switch_label">Allow switching armed mode via disarm</span>
+    </label>
+    <p class="homey-form-hint" id="switch_hint"></p>
+  </fieldset>
+  <p id="status" style="min-height:1.5em"></p>
+
+  <script type="text/javascript">
+    function onHomeyReady(Homey) {
+      function t(key, fallback) {
+        try { var v = Homey.__(key); return (v && v !== key) ? v : fallback; } catch (e) { return fallback; }
+      }
+      document.getElementById('legend').textContent = t('settings.legend', 'Arming');
+      document.getElementById('switch_label').textContent = t('settings.switch_label', 'Allow switching armed mode via disarm');
+      document.getElementById('switch_hint').textContent = t('settings.switch_hint',
+        'Off by default. Some panels refuse to go straight from Home to Away (or back). When this is on and the panel refuses, '
+        + 'the app disarms the area for a moment and then arms the new mode. If the new mode fails, the previous mode is armed again. '
+        + 'It is never done when a zone is open or active. Every step is written to the app log.');
+      var box = document.getElementById('switch_via_disarm');
+      var status = document.getElementById('status');
+      Homey.get('switch_via_disarm', function (err, value) {
+        if (!err) box.checked = value === true;
+        Homey.ready();
+      });
+      box.addEventListener('change', function () {
+        Homey.set('switch_via_disarm', box.checked, function (err) {
+          status.textContent = err ? String(err.message || err) : t('settings.saved', 'Saved');
+        });
+      });
+    }
+  </script>
+</body>
+</html>
